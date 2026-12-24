@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="COMANDER Serviços de Eletrotécnica — projetos, instalações, manutenção elétrica e soluções para ambientes residenciais, comerciais e industriais.">
+  <title>COMANDER | Serviços de Eletrotécnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #071321;
+      --bg-soft: #0b1c2e;
+      --panel: #10263b;
+      --text: #f4f8fc;
+      --muted: #a9bacb;
+      --cyan: #21d4f5;
+      --blue: #1677c8;
+      --line: rgba(255,255,255,.12);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: "DM Sans", Arial, sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5,16,29,.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: .08em; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; }
+    .brand small { display: block; color: var(--muted); font: 500 10px "DM Sans", sans-serif; letter-spacing: .18em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #d5e1ec; font-size: 14px; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 13px 19px; border-radius: 8px; font-weight: 700; font-size: 14px;
+      background: var(--cyan); color: #031522; border: 1px solid var(--cyan);
+      transition: .2s ease; cursor: pointer;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: #73eaff; }
+    .button.secondary { background: transparent; border-color: rgba(255,255,255,.3); color: var(--text); }
+    .button.secondary:hover { border-color: var(--cyan); color: var(--cyan); background: transparent; }
+    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 24px; cursor: pointer; }
+    .hero {
+      position: relative; overflow: hidden; padding: 112px 0 104px;
+      background:
+        radial-gradient(ellipse at 78% 25%, rgba(21,151,207,.24), transparent 38%),
+        linear-gradient(120deg, #071321 5%, #0a2035 60%, #092a40);
+    }
+    .hero:after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .13;
+      background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px);
+      background-size: 48px 48px; mask-image: linear-gradient(to right, transparent, black);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 700; }
+    .eyebrow:before { content: ""; width: 28px; height: 2px; background: var(--cyan); }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
+    h1 { font-size: clamp(40px, 6vw, 70px); letter-spacing: -.045em; margin: 22px 0; }
+    h1 span { color: var(--cyan); }
+    .hero p { max-width: 630px; color: #c0d0df; font-size: 18px; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-note { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 48px; color: #c5d4e1; font-size: 13px; }
+    .hero-note i { color: var(--cyan); margin-right: 8px; }
+    section { padding: 88px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 38px; }
+    .section-heading h2 { font-size: clamp(30px, 4vw, 44px); margin: 14px 0; letter-spacing: -.035em; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .about-panel {
+      min-height: 330px; padding: 35px; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(145deg, #102b43, #0a1a2a);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .about-symbol { font-size: 76px; color: var(--cyan); opacity: .9; }
+    .about-panel strong { font: 700 25px "Space Grotesk", sans-serif; }
+    .about-panel p { color: var(--muted); margin-bottom: 0; }
+    .about-copy p { color: var(--muted); }
+    .about-copy .lead { color: var(--text); font-size: 19px; }
+    .service-section { background: #091a2b; }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .service-card {
+      padding: 27px; background: linear-gradient(145deg, rgba(17,43,65,.9), rgba(11,29,46,.9));
+      border: 1px solid var(--line); border-radius: 13px; transition: .22s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(33,212,245,.55); }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 11px; background: rgba(33,212,245,.12); color: var(--cyan); font-size: 20px; }
+    .service-card h3 { font-size: 20px; margin: 20px 0 9px; }
+    .service-card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .approach-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .approach-item { padding: 24px 0; border-top: 1px solid var(--line); }
+    .approach-item span { color: var(--cyan); font: 700 13px "Space Grotesk", sans-serif; letter-spacing: .12em; }
+    .approach-item h3 { margin: 14px 0 8px; font-size: 20px; }
+    .approach-item p { color: var(--muted); font-size: 14px; margin: 0; }
+    .contact-section { background: linear-gradient(135deg, #0b2135, #071321); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+    .contact-details { display: grid; gap: 18px; margin-top: 28px; }
+    .contact-line { display: flex; align-items: center; gap: 14px; color: #d6e2ed; }
+    .contact-line i { width: 42px; height: 42px; display: grid; place-items: center; color: var(--cyan); border: 1px solid var(--line); border-radius: 10px; }
+    .contact-line small { display: block; color: var(--muted); }
+    .contact-form { padding: 28px; background: #10263b; border: 1px solid var(--line); border-radius: 14px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13px; margin-bottom: 7px; color: #dce7f0; }
+    .field input, .field textarea {
+      width: 100%; padding: 13px 14px; color: white; background: #091a2a;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 7px; font: inherit; outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--cyan); }
+    .field textarea { resize: vertical; min-height: 125px; }
+    .contact-form .button { width: 100%; }
+    .form-note { color: var(--muted); font-size: 11px; margin: 12px 0 0; }
+    footer { padding: 28px 0; background: #050f1b; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-inner p { color: var(--muted); font-size: 12px; margin: 0; }
+    .socials { display: flex; gap: 10px; }
+    .socials a { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: #d7e4ee; }
+    .socials a:hover { color: var(--cyan); border-color: var(--cyan); }
+    .whatsapp-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 900; width: 58px; height: 58px;
+      display: grid; place-items: center; border-radius: 50%; background: #20c96b; color: white;
+      font-size: 28px; box-shadow: 0 8px 28px rgba(0,0,0,.35);
+    }
+    .whatsapp-float:hover { transform: translateY(-3px); }
+    .back-top {
+      position: fixed; right: 28px; bottom: 92px; z-index: 900; width: 42px; height: 42px;
+      border: 1px solid var(--line); border-radius: 50%; background: #10263b; color: white;
+      display: none; cursor: pointer;
+    }
+    .back-top.visible { display: block; }
+    @media (max-width: 780px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px;
+        background: #071321; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 18px;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding: 82px 0 72px; }
+      .hero p { font-size: 16px; }
+      section { padding: 66px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .approach-grid { grid-template-columns: 1fr; gap: 8px; }
+      .about-panel { min-height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="COMANDER - início">
+        <img src="imagem.PNG" alt="Logo COMANDER" onerror="this.style.display='none'">
+        <span>COMANDER<small>SERVIÇOS DE ELETROTÉCNICA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Quem somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/55051996094278" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Fale conosco</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Soluções em eletrotécnica</span>
+          <h1>Energia, técnica e <span>confiança</span> em cada projeto.</h1>
+          <p>Projetos, instalações e manutenção elétrica com foco em qualidade, eficiência e soluções adequadas para cada necessidade.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://wa.me/55051996094278" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Solicitar atendimento</a>
+            <a class="button secondary" href="#servicos">Conheça os serviços <i class="fa-solid fa-arrow-down"></i></a>
+          </div>
+          <div class="hero-note">
+            <span><i class="fa-solid fa-house"></i> Residencial</span>
+            <span><i class="fa-solid fa-store"></i> Comercial</span>
+            <span><i class="fa-solid fa-industry"></i> Industrial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-panel">
+          <div class="about-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <strong>COMANDER</strong>
+            <p>Conhecimento técnico aplicado a soluções elétricas.</p>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Quem somos</span>
+          <h2>Compromisso técnico em cada detalhe.</h2>
+          <p class="lead">A COMANDER Serviços de Eletrotécnica atua com projetos, instalações e manutenção elétrica para diferentes tipos de ambientes.</p>
+          <p>Nosso trabalho é orientado pela responsabilidade, pelo cuidado na execução e pela busca de soluções confiáveis. Cada serviço começa com a compreensão da necessidade e a escolha de uma solução tecnicamente adequada.</p>
+          <p><strong>Sandro Reis</strong><br><span style="color:var(--muted)">Eletrotécnico</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="servicos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">O que fazemos</span>
+          <h2>Soluções para instalações e sistemas elétricos.</h2>
+          <p>Atendimento orientado às necessidades de cada projeto, instalação ou manutenção.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3>Instalação de motores elétricos</h3>
+            <p>Instalação e suporte em sistemas de acionamento e alimentação de motores elétricos.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <h3>Projetos elétricos</h3>
+            <p>Desenvolvimento e organização de soluções para instalações elétricas, conforme escopo contratado.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Instalação e manutenção</h3>
+            <p>Serviços em instalações elétricas de baixa tensão e suporte técnico conforme habilitação e escopo aplicáveis.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-file-circle-check"></i></div>
+            <h3>Consultoria e regularização</h3>
+            <p>Orientação técnica e apoio em processos junto à concessionária de energia, quando aplicável.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Nosso compromisso</span>
+          <h2>Um atendimento claro, do início à entrega.</h2>
+          <p>Organização e comunicação fazem parte de uma boa solução técnica.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-item">
+            <span>01 / ENTENDER</span>
+            <h3>Diagnóstico da necessidade</h3>
+            <p>Levantamento das condições, objetivos e características do serviço.</p>
+          </article>
+          <article class="approach-item">
+            <span>02 / PLANEJAR</span>
+            <h3>Definição da solução</h3>
+            <p>Alinhamento do escopo e dos encaminhamentos técnicos necessários.</p>
+          </article>
+          <article class="approach-item">
+            <span>03 / EXECUTAR</span>
+            <h3>Serviço com responsabilidade</h3>
+            <p>Execução organizada e comunicação durante as etapas do atendimento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Entre em contato</span>
+          <h2 style="font-size:clamp(32px,4vw,46px); margin:16px 0;">Vamos conversar sobre teu projeto?</h2>
+          <p style="color:var(--muted)">Envie uma mensagem ou fale diretamente pelo WhatsApp. Retornaremos assim que possível.</p>
+          <div class="contact-details">
+            <a class="contact-line" href="tel:+5551996094278"><i class="fa-solid fa-phone"></i><span><small>Telefone / WhatsApp</small>(51) 99609-4278</span></a>
+            <a class="contact-line" href="mailto:eletrotecnico.sr.sandro.reis@hotmail.com"><i class="fa-solid fa-envelope"></i><span><small>E-mail</small>eletrotecnico.sr.sandro.reis@hotmail.com</span></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="teuemail@exemplo.com" required>
+          </div>
+          <div class="field">
+            <label for="mensagem">Como podemos ajudar?</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente o serviço ou projeto..." required></textarea>
+          </div>
+          <button class="button" type="submit"><i class="fa-brands fa-whatsapp"></i> Enviar mensagem</button>
+          <p class="form-note">Ao enviar, será aberta uma conversa no WhatsApp com os dados preenchidos.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> COMANDER Serviços de Eletrotécnica. Todos os direitos reservados.<br>Sandro Reis · Eletrotécnico</p>
+      <div class="socials" aria-label="Redes sociais">
+        <a href="https://www.facebook.com/profile.php?id=61575279284000" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/in/sandro-reis-sr" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/eletrotecnico.sr.sandro.reis/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/55051996094278" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+  <a class="whatsapp-float" href="https://wa.me/55051996094278" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(opened));
+      menuToggle.innerHTML = opened ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 350));
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const texto = `Olá, Sandro! Meu nome é ${nome}.\nE-mail: ${email}\n\n${mensagem}`;
+      window.open(`https://wa.me/55051996094278?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
